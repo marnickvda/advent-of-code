@@ -1,16 +1,40 @@
-package main
+package aoc2026
 
 import (
-	"log"
 	"maps"
 	"slices"
+
+	"github.com/marnickvda/aoc/internal/aoc"
 )
 
-func solveDayOne(input []int) {
-	type entry struct {
-		id    int
-		count int
+type DayOne struct{}
+
+type entry struct {
+	id    int
+	count int
+}
+
+func (DayOne) SolvePartOne(in string) (int, error) {
+	input, err := aoc.Ints(in)
+	if err != nil {
+		return 0, err
 	}
+	sorted := sortByCount(input)
+
+	return sorted[0].id * sorted[1].id * sorted[2].id, nil
+}
+
+func (DayOne) SolvePartTwo(in string) (int, error) {
+	input, err := aoc.Ints(in)
+	if err != nil {
+		return 0, err
+	}
+	sorted := sortByCount(input)
+
+	return sorted[len(sorted)-1].id * sorted[len(sorted)-2].id * sorted[len(sorted)-3].id, nil
+}
+
+func sortByCount(input []int) []entry {
 	counts := make(map[int]entry)
 
 	for _, n := range input {
@@ -21,7 +45,7 @@ func solveDayOne(input []int) {
 	}
 
 	items := maps.Values(counts)
-	sorted := slices.SortedFunc(items, func(a entry, b entry) int {
+	return slices.SortedFunc(items, func(a entry, b entry) int {
 		if a.count > b.count {
 			return -1
 		} else if a.count < b.count {
@@ -29,7 +53,4 @@ func solveDayOne(input []int) {
 		}
 		return 0
 	})
-
-	log.Printf("day one, part one: %d\n", sorted[0].id*sorted[1].id*sorted[2].id)
-	log.Printf("day one, part two: %d\n", sorted[len(sorted)-1].id*sorted[len(sorted)-2].id*sorted[len(sorted)-3].id)
 }

@@ -1,47 +1,49 @@
-package main
+package aoc2026
 
 import (
-	"log"
+	"github.com/marnickvda/aoc/internal/aoc"
 )
 
-func solveDayTwo(in string) {
-	// red (r), orange (o), yellow (y), green (g), blue (b), and violet (v)
-	// roygbv repeated
-	// travel to the next of that color
-	// roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
+type DayTwo struct{}
 
-	index := func(color rune) int {
-		switch color {
-		case 'r':
-			return 0
-		case 'o':
-			return 1
-		case 'y':
-			return 2
-		case 'g':
-			return 3
-		case 'b':
-			return 4
-		case 'v':
-			return 5
-		}
+// red (r), orange (o), yellow (y), green (g), blue (b), and violet (v)
+// roygbv repeated
+// travel to the next of that color
+// roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
 
-		return -1
+func index(color rune) int {
+	switch color {
+	case 'r':
+		return 0
+	case 'o':
+		return 1
+	case 'y':
+		return 2
+	case 'g':
+		return 3
+	case 'b':
+		return 4
+	case 'v':
+		return 5
 	}
 
-	calcDiff := func(cur, target int) int {
-		if cur == target {
-			return 6
-		} else if cur < target {
-			return target - cur
-		} else {
-			return 6 - cur + target
-		}
-	}
+	return -1
+}
 
+func calcDiff(cur, target int) int {
+	if cur == target {
+		return 6
+	} else if cur < target {
+		return target - cur
+	} else {
+		return 6 - cur + target
+	}
+}
+
+func (DayTwo) SolvePartOne(in string) (int, error) {
 	curI := 0
 	distance := 0
-	for _, a := range in {
+	for _, a := range aoc.Lines(in)[0] {
 		target := index(a)
 
 		diff := calcDiff(curI, target)
@@ -51,9 +53,11 @@ func solveDayTwo(in string) {
 		curI = target
 	}
 
-	log.Printf("day two, part one: %d", distance)
+	return distance, nil
+}
 
-	// Part 2
+func (DayTwo) SolvePartTwo(in string) (int, error) {
+	input := aoc.Lines(in)[0]
 
 	// every starting point has a ranking
 	ranking := make(map[int][]int)
@@ -65,16 +69,16 @@ func solveDayTwo(in string) {
 	ranking[5] = []int{5, 4, 3, 2, 1, 0}
 
 	counts := make([]int, 6)
-	for _, c := range in {
+	for _, c := range input {
 		counts[index(c)]++
 	}
 
 	// starting point
-	distance = 0
+	distance := 0
 	cursor := 0
 
-	for range len(in) {
-		for z := range 5 {
+	for range len(input) {
+		for z := range 6 {
 			// are there still optimal ranks left?
 			optimal := ranking[cursor][z]
 
@@ -94,5 +98,5 @@ func solveDayTwo(in string) {
 		}
 	}
 
-	log.Printf("day two, part two: %d", distance)
+	return distance, nil
 }
