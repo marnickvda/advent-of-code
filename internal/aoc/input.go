@@ -20,6 +20,28 @@ func Lines(in string) []string {
 	return strings.Split(strings.TrimSuffix(in, "\n"), "\n")
 }
 
+func Grid(in string) [][]string {
+	lines := Lines(in)
+	grid := make([][]string, len(lines))
+	for i, line := range lines {
+		grid[i] = strings.Split(line, "")
+	}
+	return grid
+}
+
+func GridFn[out any](in string, fn func(string) out) [][]out {
+	lines := Lines(in)
+	grid := make([][]out, len(lines))
+	for i, line := range lines {
+		cols := strings.Split(line, "")
+		grid[i] = make([]out, len(cols))
+		for j, col := range cols {
+			grid[i][j] = fn(col)
+		}
+	}
+	return grid
+}
+
 func Ints(in string) ([]int, error) {
 	lines := Lines(in)
 	ints := make([]int, len(lines))
